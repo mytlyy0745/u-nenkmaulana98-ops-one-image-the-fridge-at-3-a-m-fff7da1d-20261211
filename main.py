@@ -323,6 +323,10 @@ def draw_cake(cv):
     cv.poly([(278, 540), (262, 576), (294, 576)], SWEAT)
     cv.circle(278, 578, 16, SWEAT)
     cv.circle(272, 572, 5, WHITE)
+    # Second drop flying off the far side -- full panic.
+    cv.poly([(692, 548), (678, 580), (706, 580)], SWEAT)
+    cv.circle(692, 582, 14, SWEAT)
+    cv.circle(687, 577, 4, WHITE)
 
 
 def draw_cheese(cv):
@@ -352,6 +356,13 @@ def draw_fork_and_crumbs(cv):
             off = (i - 1.5) * 11
             cv.line(700 + off * 0.25, 795 + off, 668 + off * 0.25, 806 + off,
                     width - 6, colour)
+    # The smoking gun: a chunk of cake still speared on the tines.
+    cv.ellipse(652, 804, 30, 26, CAKE_SIDE)
+    cv.ellipse(652, 790, 30, 14, CAKE_TOP)
+    cv.ellipse(640, 806, 17, 15, SPONGE)
+    cv.line(626, 800, 656, 800, 6, JAM)
+    cv.circle(664, 782, 9, CHERRY)
+    cv.circle(661, 779, 3, (255, 170, 180))
     for px, py, pr in ((632, 790, 11), (660, 816, 9), (604, 818, 8),
                        (690, 834, 10), (578, 798, 7), (640, 844, 7)):
         cv.circle(px, py, pr, CAKE_SIDE)
